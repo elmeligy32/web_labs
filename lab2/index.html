@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Abdelrahman Elmeligy | Computer & AI Engineering Student</title>
+<meta name="description" content="Portfolio of Abdelrahman Elmeligy, a third-year Computer and AI Engineering student at Ain Shams University.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23222'/%3E%3Ctext x='32' y='42' font-family='Arial' font-size='28' font-weight='700' fill='%23fff' text-anchor='middle'%3EAE%3C/text%3E%3C/svg%3E">
+<style>
+:root{
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px);
+  padding-bottom:env(safe-area-inset-bottom,0px);
+  --bar:#222;--bar-text:#fff;--bar-muted:#b9b9b9;
+  --bg:#f7f7f7;--card:#fff;--text:#222;--muted:#5c5c5c;--border:#e4e4e4;--tag:#efefef;
+  --shadow:0 1px 3px rgba(0,0,0,.08),0 4px 12px rgba(0,0,0,.05);
+  --ok:#14663a;--ok-bg:#e6f4ec;--err:#a31d1d;--err-bg:#fbeaea;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#161616;--card:#1f1f1f;--text:#eee;--muted:#a8a8a8;--border:#333;--tag:#2b2b2b;--bar:#0e0e0e;
+  --shadow:0 1px 3px rgba(0,0,0,.5);--ok:#7fd6a2;--ok-bg:#12281b;--err:#f19a9a;--err-bg:#2c1717;}}
+:root[data-theme="dark"]{
+  --bg:#161616;--card:#1f1f1f;--text:#eee;--muted:#a8a8a8;--border:#333;--tag:#2b2b2b;--bar:#0e0e0e;
+  --shadow:0 1px 3px rgba(0,0,0,.5);--ok:#7fd6a2;--ok-bg:#12281b;--err:#f19a9a;--err-bg:#2c1717;}
+html{scroll-behavior:smooth;scroll-padding-top:calc(env(safe-area-inset-top,0px) + 120px)}
+*,*::before,*::after{box-sizing:inherit}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.65 system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+a{color:inherit}
+:focus-visible{outline:3px solid #6aa7ff;outline-offset:2px;border-radius:4px}
+.wrap{max-width:960px;margin:0 auto;padding:0 20px}
+.skip{position:absolute;left:-999px;top:0;background:#fff;color:#000;padding:8px 12px;z-index:20}
+.skip:focus{left:8px;top:8px}
+
+/* header */
+header{background:var(--bar);color:var(--bar-text);text-align:center;position:sticky;top:env(safe-area-inset-top,0px);z-index:10;padding:18px 0 12px}
+header h1{margin:0;font-size:1.5rem;letter-spacing:.2px}
+header .role{margin:4px auto 10px;font-size:.82rem;color:var(--bar-muted);max-width:620px;padding:0 16px}
+nav ul{list-style:none;margin:0;padding:0;display:flex;justify-content:center;flex-wrap:wrap;gap:4px 18px}
+nav a{color:var(--bar-text);text-decoration:none;font-size:.85rem;padding:6px 4px;border-bottom:2px solid transparent;transition:border-color .2s}
+nav a:hover{border-color:var(--bar-text)}
+
+/* sections */
+section{padding:64px 0 24px}
+h2{text-align:center;font-size:1.5rem;margin:0 0 28px}
+.lead{text-align:center;max-width:640px;margin:0 auto 10px;color:var(--muted)}
+.hero{padding-top:56px;text-align:center}
+.hero p{max-width:640px;margin:0 auto 24px;color:var(--muted)}
+.btn{display:inline-block;background:var(--bar);color:#fff;border:1px solid var(--bar);padding:11px 26px;border-radius:6px;font:inherit;font-size:.9rem;font-weight:600;text-decoration:none;cursor:pointer;transition:background .2s,transform .2s}
+.btn:hover{background:#000;transform:translateY(-1px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .btn:not(.ghost){background:#3b3b3b;border-color:#555}}
+:root[data-theme="dark"] .btn:not(.ghost){background:#3b3b3b;border-color:#555}
+.btn.sm{padding:7px 14px;font-size:.8rem}
+.btn.ghost{background:transparent;color:var(--text);border-color:var(--border)}
+.btn.ghost:hover{background:var(--tag)}
+.btn[aria-disabled="true"]{opacity:.55;cursor:not-allowed;transform:none}
+
+/* grids + cards */
+.grid{display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(250px,1fr))}
+.card{background:var(--card);border:1px solid var(--border);border-radius:10px;box-shadow:var(--shadow);padding:20px;display:flex;flex-direction:column;transition:box-shadow .2s,transform .2s}
+.card:hover{transform:translateY(-2px);box-shadow:0 2px 6px rgba(0,0,0,.1),0 8px 20px rgba(0,0,0,.08)}
+.card h3{margin:0 0 6px;font-size:1rem}
+.card p{margin:0 0 14px;font-size:.88rem;color:var(--muted)}
+.card .sub{font-size:.8rem;color:var(--muted);margin:0 0 8px}
+.tags{list-style:none;margin:0 0 14px;padding:0;display:flex;flex-wrap:wrap;gap:6px}
+.tags li{background:var(--tag);border-radius:999px;padding:3px 10px;font-size:.76rem}
+.actions{margin-top:auto;display:flex;gap:8px;flex-wrap:wrap}
+.card .note{font-size:.74rem;margin:8px 0 0;color:var(--muted)}
+.skills{grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
+.skills .tags{margin:0}
+.skills h3{margin-bottom:12px}
+.exp{grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
+
+/* contact */
+form{max-width:520px;margin:0 auto}
+.field{margin-bottom:14px}
+label{display:block;font-size:.85rem;font-weight:600;margin-bottom:4px}
+input,textarea{width:100%;font:inherit;font-size:.9rem;color:var(--text);background:var(--card);border:1px solid var(--border);border-radius:6px;padding:10px 12px}
+textarea{min-height:130px;resize:vertical}
+input[aria-invalid="true"],textarea[aria-invalid="true"]{border-color:var(--err)}
+.err{color:var(--err);font-size:.8rem;min-height:1.2em;margin:3px 0 0}
+form .btn{width:100%}
+.status{margin-top:14px;padding:12px 14px;border-radius:6px;font-size:.88rem}
+.status[hidden]{display:none}
+.status.ok{background:var(--ok-bg);color:var(--ok)}
+.status.bad{background:var(--err-bg);color:var(--err)}
+.demo-note{text-align:center;font-size:.8rem;color:var(--muted);margin:0 auto 18px;max-width:520px}
+.links{list-style:none;margin:28px 0 0;padding:0;display:flex;justify-content:center;flex-wrap:wrap;gap:10px}
+
+footer{background:var(--bar);color:var(--bar-text);text-align:center;padding:22px 0;margin-top:64px;font-size:.8rem}
+footer p{margin:0 0 10px}
+.icons{display:flex;justify-content:center;gap:14px}
+.icons a,.icons span{display:inline-flex;width:32px;height:32px;align-items:center;justify-content:center;border-radius:50%;color:var(--bar-text)}
+.icons a:hover{background:#333}
+.icons span{opacity:.45}
+.icons svg{width:18px;height:18px;fill:currentColor}
+@media (max-width:520px){section{padding-top:48px}header h1{font-size:1.3rem}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header>
+  <h1>Abdelrahman Elmeligy</h1>
+  <p class="role">Computer &amp; AI Engineering Student | Full-Stack Developer | AI &amp; Data Science Enthusiast</p>
+  <nav aria-label="Main">
+    <ul>
+      <li><a href="#about">About</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#experience">Experience</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+</header>
+
+<main id="main">
+  <section class="hero" aria-label="Introduction">
+    <div class="wrap">
+      <p>I'm a Computer and AI Engineering student at Ain Shams University passionate about software development, artificial intelligence, and building practical solutions to real-world problems. I enjoy learning new technologies and turning ideas into working applications.</p>
+    </div>
+  </section>
+
+  <section id="about"><div class="wrap">
+    <h2>About Me</h2>
+    <p class="lead">I'm a third-year Computer and AI Engineering student at Ain Shams University. I'm interested in full-stack web development, machine learning, and AI-powered applications.</p>
+    <p class="lead">I learn quickly, enjoy researching new technologies and solving problems, and like building projects that combine software engineering with intelligent systems.</p>
+  </div></section>
+
+  <section id="skills"><div class="wrap">
+    <h2>Technical Skills</h2>
+    <div class="grid skills" id="skills-grid"></div>
+  </div></section>
+
+  <section id="projects"><div class="wrap">
+    <h2>Projects</h2>
+    <div class="grid" id="projects-grid"></div>
+  </div></section>
+
+  <section id="experience"><div class="wrap">
+    <h2>Experience</h2>
+    <div class="grid exp" id="exp-grid"></div>
+  </div></section>
+
+  <section id="education"><div class="wrap">
+    <h2>Education</h2>
+    <div class="grid" style="grid-template-columns:minmax(0,520px);justify-content:center">
+      <article class="card">
+        <h3>Ain Shams University</h3>
+        <p class="sub">Egypt</p>
+        <p style="margin:0">Bachelor's degree in Computer and Artificial Intelligence Engineering<br>Integrated Credit Hours Engineering Program (ICHEP)<br>Current level: Third Year</p>
+      </article>
+    </div>
+  </div></section>
+
+  <section id="contact"><div class="wrap">
+    <h2>Contact Me</h2>
+    <p class="demo-note">This form is a frontend demo. No backend is connected yet, so messages are checked in your browser but not sent anywhere.</p>
+    <form id="contact-form" novalidate>
+      <div class="field"><label for="name">Name</label>
+        <input id="name" name="name" type="text" autocomplete="name" placeholder="Your name" required aria-describedby="name-err">
+        <p class="err" id="name-err"></p></div>
+      <div class="field"><label for="email">Email</label>
+        <input id="email" name="email" type="email" autocomplete="email" placeholder="you@example.com" required aria-describedby="email-err">
+        <p class="err" id="email-err"></p></div>
+      <div class="field"><label for="message">Message</label>
+        <textarea id="message" name="message" placeholder="Your message" required aria-describedby="message-err"></textarea>
+        <p class="err" id="message-err"></p></div>
+      <button class="btn" type="submit">Send Message</button>
+      <div class="status" id="status" role="status" aria-live="polite" hidden></div>
+    </form>
+    <ul class="links" id="contact-links"></ul>
+  </div></section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p>&copy; 2026 Abdelrahman Elmeligy. All rights reserved.</p>
+    <div class="icons" id="footer-icons"></div>
+  </div>
+</footer>
+
+<script>
+/* ===== EDIT YOUR CONTENT HERE =====
+   Leave a url as "" to hide that button or icon; add the real link and it appears automatically. */
+const DATA = {
+  links: {
+    linkedin: "",   // e.g. "https://www.linkedin.com/in/your-handle"
+    github:   "",   // e.g. "https://github.com/your-username"
+    email:    ""    // e.g. "you@example.com"
+  },
+  skills: [
+    { title: "Programming Languages", items: ["C++", "Python", "Java", "SQL"] },
+    { title: "Software Development", items: ["Object-Oriented Programming (OOP)", "Data Structures and Algorithms", "Full-Stack Web Development", "Django and Django REST Framework"] },
+    { title: "AI & Data Science", items: ["Machine Learning", "Deep Learning fundamentals", "Computer Vision", "Retrieval-Augmented Generation (RAG)"] },
+    { title: "Databases & Tools", items: ["SQL Server", "Git and GitHub", "Visual Studio", "IntelliJ IDEA", "Microsoft Office"] }
+  ],
+  projects: [
+    { title: "Indoor Scene Classification",
+      description: "Developed a computer vision project to classify interior design styles across 17 different classes. Experimented with CNN architectures, data augmentation, batch normalization, transfer learning, and ensemble approaches to improve classification performance.",
+      tags: ["Python", "Deep Learning", "CNN", "Computer Vision"], github: "", demo: "" },
+    { title: "Arabic Regulatory Document RAG Assistant",
+      description: "Developing a prototype that helps users retrieve information from Arabic regulatory documents and receive context-based answers. The project focuses on document extraction, Arabic text preprocessing, embeddings, retrieval, and source-grounded responses.",
+      tags: ["Python", "RAG", "NLP", "Embeddings", "Vector Search"], github: "", demo: "" },
+    { title: "Full-Stack Personal Blog Platform",
+      description: "A web application concept featuring user authentication, blog post creation and management, categories, and access control. Designed to demonstrate full-stack development and backend API skills.",
+      tags: ["Python", "Django", "Django REST Framework", "SQL"], github: "", demo: "" }
+  ],
+  experience: [
+    { role: "Full-Stack Intern", org: "Vodafone",
+      description: "Participated in a full-stack development internship, gaining exposure to web application development, development workflows, and collaborative software engineering." },
+    { role: "IT Intern", org: "TMG Group",
+      description: "Gained exposure to IT operations, technical support, troubleshooting, and IT infrastructure." },
+    { role: "Competitive Programming Trainee", org: "Coach Academy",
+      description: "Practiced C++ programming, data structures, algorithms, and problem-solving techniques." }
+  ]
+};
+
+/* ===== rendering ===== */
+const $ = id => document.getElementById(id);
+const el = (tag, attrs = {}, ...kids) => {
+  const n = document.createElement(tag);
+  for (const [k, v] of Object.entries(attrs)) k === "class" ? n.className = v : n.setAttribute(k, v);
+  kids.forEach(k => k && n.append(k));
+  return n;
+};
+const tagList = items => el("ul", { class: "tags" }, ...items.map(t => el("li", {}, t)));
+
+function linkButton(label, url, ghost) {
+  const cls = "btn sm" + (ghost ? " ghost" : "");
+  return url
+    ? el("a", { class: cls, href: url, target: "_blank", rel: "noopener noreferrer" }, label)
+    : null;
+}
+
+DATA.skills.forEach(s =>
+  $("skills-grid").append(el("article", { class: "card" }, el("h3", {}, s.title), tagList(s.items))));
+
+DATA.projects.forEach(p => {
+  const gh = linkButton("GitHub", p.github, true), demo = linkButton("Live Demo", p.demo, false);
+  $("projects-grid").append(el("article", { class: "card" },
+    el("h3", {}, p.title), el("p", {}, p.description), tagList(p.tags),
+    (gh || demo) ? el("div", { class: "actions" }, gh, demo) : null));
+});
+
+DATA.experience.forEach(e =>
+  $("exp-grid").append(el("article", { class: "card" }, el("h3", {}, `${e.role} — ${e.org}`), el("p", { style: "margin:0" }, e.description))));
+
+/* contact links + footer icons */
+const L = DATA.links;
+const ICON = {
+  linkedin: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.03-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.34V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg>',
+  github: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .3a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2c-3.3.7-4-1.6-4-1.6-.6-1.4-1.4-1.8-1.4-1.8-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.7-1.6-2.7-.3-5.5-1.3-5.5-5.9 0-1.3.5-2.4 1.2-3.2-.1-.3-.5-1.5.1-3.2 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0c2.3-1.5 3.3-1.2 3.3-1.2.7 1.7.2 2.9.1 3.2.8.8 1.2 1.9 1.2 3.2 0 4.6-2.8 5.6-5.5 5.9.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A12 12 0 0 0 12 .3z"/></svg>'
+};
+const contactItems = [
+  ["LinkedIn", L.linkedin, "linkedin"],
+  ["GitHub", L.github, "github"],
+  ["Email", L.email ? "mailto:" + L.email : "", null]
+];
+contactItems.forEach(([label, url]) => {
+  if (!url) return;
+  const a = linkButton(label, url, true);
+  a.removeAttribute("target");
+  if (url && !url.startsWith("mailto:")) a.setAttribute("target", "_blank");
+  $("contact-links").append(el("li", {}, a));
+});
+["linkedin", "github"].forEach(k => {
+  if (!L[k]) return;
+  const label = k === "linkedin" ? "LinkedIn" : "GitHub";
+  const node = el("a", { href: L[k], target: "_blank", rel: "noopener noreferrer", "aria-label": label });
+  node.innerHTML = ICON[k];
+  $("footer-icons").append(node);
+});
+
+/* ===== contact form (frontend demo) ===== */
+const form = $("contact-form"), status = $("status");
+const rules = {
+  name: v => v.trim().length >= 2 ? "" : "Enter your name (at least 2 characters).",
+  email: v => /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v.trim()) ? "" : "Enter a valid email address, like name@example.com.",
+  message: v => v.trim().length >= 10 ? "" : "Write a message of at least 10 characters."
+};
+function check(field) {
+  const input = form.elements[field], msg = rules[field](input.value);
+  $(field + "-err").textContent = msg;
+  msg ? input.setAttribute("aria-invalid", "true") : input.removeAttribute("aria-invalid");
+  return !msg;
+}
+Object.keys(rules).forEach(f => form.elements[f].addEventListener("blur", () => check(f)));
+form.addEventListener("submit", e => {
+  e.preventDefault();
+  status.hidden = true;
+  const results = Object.keys(rules).map(check);
+  if (results.includes(false)) {
+    status.className = "status bad";
+    status.textContent = "Message not sent. Fix the highlighted fields and try again.";
+    status.hidden = false;
+    form.querySelector('[aria-invalid="true"]').focus();
+    return;
+  }
+  /* No backend is configured. To deliver messages, connect a form service
+     (e.g. Formspree) or your own API here and send the form data with fetch(). */
+  status.className = "status ok";
+  status.textContent = "Demo only: your message passed validation, but no backend is connected, so it was not delivered.";
+  status.hidden = false;
+  form.reset();
+});
+</script>
+</body>
+</html>

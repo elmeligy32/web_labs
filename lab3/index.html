@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+  <meta charset="utf-8" /><meta
+    name="viewport"
+    content="width=device-width, initial-scale=1"
+  />
+  <title>iOS Calculator</title>
+  <style>
+    body {
+      background: black;
+      color: white;
+      font: 16px Arial;
+    }
+    main {
+      width: min(310px, 94vw);
+      margin: 36px auto;
+    }
+    h1 {
+      text-align: center;
+      font-size: 24px;
+    }
+    output {
+      display: block;
+      background: #1d1d1f;
+      text-align: right;
+      padding: 16px;
+      font-size: 34px;
+      border-radius: 12px;
+      overflow: auto;
+    }
+    section {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      margin-top: 16px;
+    }
+    button {
+      background: #505050;
+      color: white;
+      font-size: 20px;
+      border: 0;
+      border-radius: 50px;
+      height: 60px;
+      cursor: pointer;
+    }
+    button:nth-child(4n),
+    button:last-child {
+      background: #ff9500;
+    }
+    button:active {
+      filter: brightness(1.5);
+    }
+    .zero {
+      grid-column: span 2;
+    }
+  </style>
+  <main>
+    <h1>iOS Calculator</h1>
+    <output>0</output>
+    <section aria-label="Keypad"></section>
+  </main>
+  <script src="calculator.js"></script>
+</html>
