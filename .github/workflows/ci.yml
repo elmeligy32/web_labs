@@ -21,3 +21,20 @@ jobs:
           cache-dependency-path: lab10/package-lock.json
       - run: npm ci
       - run: npm test
+      - name: Build and run the standalone backend
+        run: |
+          docker network create labnet
+          docker run -d --network labnet --name db mongo:7
+          docker build -t courses-api .
+          docker run -d -p 5000:5000 --network labnet --name api \
+            -e MONGO_URI=mongodb://db:27017/courses courses-api
+          curl -fsS --retry 15 --retry-all-errors --retry-delay 2 \
+            http://localhost:5000/api/health | grep '"status":"ok"'
+          docker rm -f api db
+          docker network rm labnet
+      - name: Test the Compose stack
+        run: |
+          docker compose up --build -d
+          curl -fsS --retry 15 --retry-all-errors --retry-delay 2 \
+            http://localhost:5000/api/health | grep '"status":"ok"'
+          docker compose down -v
